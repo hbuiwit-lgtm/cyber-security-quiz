@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Threat Identifier – 7th Grade Tech</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c14;
+    --surface: #0f1422;
+    --card: #161d2e;
+    --border: #1e2840;
+    --phishing: #ff4560;
+    --sideload: #a855f7;
+    --malware: #f97316;
+    --social: #3b82f6;
+    --correct: #22c55e;
+    --wrong: #ef4444;
+    --warn: #fbbf24;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; position: relative; z-index: 1; }
+  .screen.active { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 24px 16px; }
+
+  /* ════════ INTRO SCREEN ════════ */
+  #screen-intro {
+    text-align: center;
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(255,69,96,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 70%, rgba(168,85,247,0.10) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 90%, rgba(59,130,246,0.08) 0%, transparent 40%);
+  }
+
+  .intro-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 5px 16px;
+    border-radius: 99px;
+    margin-bottom: 24px;
+    display: inline-block;
+  }
+
+  .intro-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(32px, 7vw, 72px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+  }
+  .intro-title .line1 { color: var(--text); display: block; }
+  .intro-title .line2 { color: var(--phishing); display: block; }
+  .intro-title .line3 { color: var(--text); display: block; font-size: 0.55em; letter-spacing: 0; margin-top: 8px; }
+
+  .intro-desc {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+  }
+
+  /* Threat legend */
+  .threat-legend {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 40px;
+    max-width: 600px;
+  }
+  .legend-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 99px;
+    border: 1px solid;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+  .legend-pill.p { border-color: var(--phishing); color: var(--phishing); background: rgba(255,69,96,0.08); }
+  .legend-pill.s { border-color: var(--sideload); color: var(--sideload); background: rgba(168,85,247,0.08); }
+  .legend-pill.m { border-color: var(--malware); color: var(--malware); background: rgba(249,115,22,0.08); }
+  .legend-pill.e { border-color: var(--social); color: var(--social); background: rgba(59,130,246,0.08); }
+
+  /* Student info */
+  .student-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    width: 100%;
+    max-width: 480px;
+    margin-bottom: 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .sf-group { display: flex; flex-direction: column; gap: 5px; }
+  .sf-group label {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .sf-group input {
+    padding: 9px 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.18s;
+  }
+  .sf-group input:focus { border-color: var(--social); }
+
+  .start-btn {
+    padding: 16px 48px;
+    background: var(--phishing);
+    border: none;
+    border-radius: 99px;
+    font-family: 'Orbitron', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    transition: all 0.18s;
+    box-shadow: 0 0 30px rgba(255,69,96,0.35);
+  }
+  .start-btn:hover { transform: translateY(-2px); box-shadow: 0 0 45px rgba(255,69,96,0.5); }
+
+  /* ════════ QUIZ SCREEN ════════ */
+  #screen-quiz { padding: 20px 16px 40px; justify-content: flex-start; }
+
+  /* Top HUD */
+  .hud {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .hud-stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 6px 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hud-stat span { color: var(--text); font-weight: 700; }
+  .hud-progress {
+    flex: 1;
+    min-width: 120px;
+    height: 6px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .hud-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--phishing), var(--social));
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+
+  /* Scenario card */
+  .scenario-wrap {
+    width: 100%;
+    max-width: 760px;
+    perspective: 1000px;
+  }
+  .scenario-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    animation: cardIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(24px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .scenario-top {
+    padding: 12px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+  }
+  .scenario-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .scenario-diff {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 99px;
+    letter-spacing: 0.08em;
+  }
+  .diff-easy { background: rgba(34,197,94,0.15); color: #22c55e; border: 1px solid rgba(34,197,94,0.3); }
+  .diff-medium { background: rgba(251,191,36,0.12); color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
+  .diff-hard { background: rgba(239,68,68,0.12); color: #ef4444; border: 1px solid rgba(239,68,68,0.3); }
+
+  .scenario-body { padding: 28px 26px 24px; }
+
+  .scenario-context {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 10px;
+  }
+
+  .scenario-text {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.65;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+  .scenario-text .highlight {
+    background: rgba(251,191,36,0.15);
+    border: 1px solid rgba(251,191,36,0.3);
+    border-radius: 4px;
+    padding: 1px 5px;
+    color: var(--warn);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.88em;
+  }
+
+  /* Message mockup styles */
+  .msg-mockup {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .msg-header {
+    padding: 8px 14px;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    gap: 16px;
+  }
+  .msg-header .mh-field { display: flex; gap: 6px; }
+  .msg-header .mh-label { color: var(--muted); }
+  .msg-header .mh-val { color: var(--text); }
+  .msg-body { padding: 14px 16px; font-size: 13px; color: var(--text); line-height: 1.7; }
+  .msg-link {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 6px 14px;
+    background: rgba(59,130,246,0.15);
+    border: 1px solid rgba(59,130,246,0.4);
+    border-radius: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #60a5fa;
+    text-decoration: none;
+    cursor: default;
+  }
+
+  /* Answer choices */
+  .choices-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 12px;
+  }
+  .choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 500px) { .choices { grid-template-columns: 1fr; } }
+
+  .choice-btn {
+    padding: 14px 16px;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Syne', sans-serif;
+  }
+  .choice-btn:hover:not(:disabled) { border-color: var(--muted); transform: translateY(-1px); background: rgba(255,255,255,0.04); }
+  .choice-btn:disabled { cursor: default; }
+
+  .choice-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .choice-icon.p { background: rgba(255,69,96,0.15); }
+  .choice-icon.s { background: rgba(168,85,247,0.15); }
+  .choice-icon.m { background: rgba(249,115,22,0.15); }
+  .choice-icon.e { background: rgba(59,130,246,0.15); }
+
+  .choice-text { flex: 1; }
+  .choice-name { font-size: 14px; font-weight: 800; display: block; }
+  .choice-tagline { font-size: 11px; color: var(--muted); font-weight: 600; display: block; margin-top: 2px; }
+
+  /* State classes for choices */
+  .choice-btn.correct {
+    border-color: var(--correct) !important;
+    background: rgba(34,197,94,0.10) !important;
+    transform: none;
+  }
+  .choice-btn.wrong {
+    border-color: var(--wrong) !important;
+    background: rgba(239,68,68,0.08) !important;
+  }
+  .choice-btn.dimmed { opacity: 0.35; }
+
+  /* Feedback panel */
+  .feedback-panel {
+    display: none;
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    border: 1px solid;
+    animation: fadeUp 0.25s ease both;
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .feedback-panel.show { display: block; }
+  .feedback-panel.correct-fb { border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.07); }
+  .feedback-panel.wrong-fb { border-color: rgba(239,68,68,0.4); background: rgba(239,68,68,0.07); }
+
+  .fb-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .fb-icon { font-size: 22px; }
+  .fb-result { font-size: 15px; font-weight: 800; }
+  .fb-result.c { color: var(--correct); }
+  .fb-result.w { color: var(--wrong); }
+  .fb-explain { font-size: 13px; color: #a0b0c0; line-height: 1.6; }
+  .fb-key {
+    margin-top: 10px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .fb-key strong { color: var(--warn); }
+
+  .next-btn {
+    display: none;
+    margin-top: 18px;
+    width: 100%;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.03em;
+  }
+  .next-btn:hover { background: rgba(255,255,255,0.06); border-color: var(--muted); }
+  .next-btn.show { display: block; }
+
+  /* Streak indicator */
+  .streak-badge {
+    display: none;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--warn);
+    color: #000;
+    padding: 8px 18px;
+    border-radius: 99px;
+    font-family: 'Orbitron', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    z-index: 100;
+    animation: streakPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  @keyframes streakPop { from { opacity: 0; transform: scale(0.5) translateY(-10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+  /* ════════ RESULTS SCREEN ════════ */
+  #screen-results {
+    text-align: center;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(34,197,94,0.12) 0%, transparent 50%);
+  }
+
+  .results-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(28px, 6vw, 56px);
+    font-weight: 900;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+  }
+  .results-subtitle { font-size: 14px; color: var(--muted); margin-bottom: 32px; font-weight: 600; }
+
+  .score-ring-wrap {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 28px;
+  }
+  .score-ring {
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    position: relative;
+  }
+  .score-ring svg {
+    position: absolute;
+    top: 0; left: 0;
+    transform: rotate(-90deg);
+  }
+  .score-ring-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 42px;
+    font-weight: 900;
+    position: relative;
+    z-index: 1;
+  }
+  .score-ring-label {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    position: relative;
+    z-index: 1;
+  }
+
+  .results-grade {
+    font-size: 36px;
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    margin-bottom: 6px;
+  }
+  .results-msg { font-size: 14px; color: var(--muted); margin-bottom: 32px; font-weight: 600; max-width: 420px; }
+
+  /* Per-threat breakdown */
+  .breakdown {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    max-width: 480px;
+    width: 100%;
+    margin-bottom: 28px;
+  }
+  @media (max-width: 480px) { .breakdown { grid-template-columns: 1fr; } }
+  .breakdown-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .bi-icon { font-size: 24px; flex-shrink: 0; }
+  .bi-label { font-size: 12px; font-weight: 700; display: block; margin-bottom: 4px; }
+  .bi-bar-wrap { height: 5px; background: var(--border); border-radius: 99px; overflow: hidden; flex: 1; margin-top: 6px; }
+  .bi-bar { height: 100%; border-radius: 99px; transition: width 1s ease; }
+  .bi-score { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--muted); margin-top: 3px; display: block; }
+
+  /* Missed scenarios review */
+  .missed-section {
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 24px;
+  }
+  .missed-title {
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 12px;
+    text-align: left;
+  }
+  .missed-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    text-align: left;
+    font-size: 12px;
+  }
+  .missed-scenario { color: #a0b0c0; margin-bottom: 6px; line-height: 1.5; }
+  .missed-answer-row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .missed-your { color: var(--wrong); font-family: 'DM Mono', monospace; font-size: 11px; }
+  .missed-correct { color: var(--correct); font-family: 'DM Mono', monospace; font-size: 11px; }
+
+  /* Action buttons */
+  .result-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .retry-btn {
+    padding: 13px 32px;
+    background: var(--phishing);
+    border: none;
+    border-radius: 99px;
+    font-family: 'Orbitron', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    transition: all 0.18s;
+  }
+  .retry-btn:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(255,69,96,0.3); }
+  .print-btn {
+    padding: 13px 32px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    font-family: 'Orbitron', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    transition: all 0.18s;
+  }
+  .print-btn:hover { border-color: var(--text); color: var(--text); }
+
+  /* Teacher section */
+  .teacher-box {
+    width: 100%;
+    max-width: 600px;
+    background: rgba(251,191,36,0.06);
+    border: 1px solid rgba(251,191,36,0.2);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-top: 20px;
+    text-align: left;
+  }
+  .tb-label {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--warn);
+    margin-bottom: 12px;
+  }
+  .tb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 440px) { .tb-grid { grid-template-columns: 1fr 1fr; } }
+  .tb-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+  }
+  .tb-box-label { font-size: 9px; font-family: 'DM Mono', monospace; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 4px; }
+  .tb-box input {
+    width: 100%; background: transparent; border: none;
+    border-bottom: 1px solid var(--border); color: var(--warn);
+    font-family: 'DM Mono', monospace; font-size: 18px; font-weight: 700;
+    text-align: center; outline: none; padding: 2px 0;
+  }
+  .tb-comment label { font-size: 10px; font-family: 'DM Mono', monospace; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 6px; }
+  .tb-comment textarea {
+    width: 100%; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; color: var(--text); font-family: 'Syne', sans-serif;
+    font-size: 13px; padding: 10px 12px; resize: vertical; min-height: 60px; outline: none;
+  }
+
+  @media print {
+    body { background: white; color: black; }
+    body::before { display: none; }
+    .retry-btn, .print-btn { display: none; }
+    .score-ring-num, .results-grade { color: black; }
+    .breakdown-item, .missed-item, .teacher-box { border-color: #ccc; background: white; }
+  }
+</style>
+</head>
+<body>
+
+<div class="streak-badge" id="streak-badge"></div>
+
+<!-- ════════ INTRO SCREEN ════════ -->
+<div class="screen active" id="screen-intro">
+  <div class="intro-badge">Standard 6-8.CAS.a.2 · Cyber Threats</div>
+  <h1 class="intro-title">
+    <span class="line1">IDENTIFY</span>
+    <span class="line2">THE THREAT</span>
+    <span class="line3">Can you spot the attack?</span>
+  </h1>
+  <p class="intro-desc">
+    Read each scenario and identify which type of cyber threat is happening.
+    You'll see <strong>12 real-world situations</strong> — some are tricky!
+  </p>
+  <div class="threat-legend">
+    <div class="legend-pill p">🎣 Phishing</div>
+    <div class="legend-pill s">📲 Sideloading</div>
+    <div class="legend-pill m">🦠 Malware</div>
+    <div class="legend-pill e">🧠 Social Engineering</div>
+  </div>
+  <div class="student-form">
+    <div class="sf-group"><label>Your Name</label><input type="text" id="student-name" placeholder="First Last"></div>
+    <div class="sf-group"><label>Partner Name</label><input type="text" id="partner-name" placeholder="First Last (optional)"></div>
+    <div class="sf-group"><label>Period</label><input type="text" id="period" placeholder="e.g. Period 3"></div>
+    <div class="sf-group"><label>Date</label><input type="text" id="date-input" placeholder="MM/DD/YYYY"></div>
+  </div>
+  <button class="start-btn" onclick="startQuiz()">START MISSION →</button>
+</div>
+
+<!-- ════════ QUIZ SCREEN ════════ -->
+<div class="screen" id="screen-quiz">
+  <div class="hud" id="hud">
+    <div class="hud-stat">Q <span id="hud-q">1</span> of 12</div>
+    <div class="hud-progress"><div class="hud-progress-fill" id="progress-fill" style="width:0%"></div></div>
+    <div class="hud-stat">✅ <span id="hud-score">0</span></div>
+    <div class="hud-stat">🔥 Streak: <span id="hud-streak">0</span></div>
+  </div>
+
+  <div class="scenario-wrap">
+    <div class="scenario-card" id="scenario-card">
+      <div class="scenario-top">
+        <span class="scenario-num" id="sc-num">SCENARIO 01 / 12</span>
+        <span class="scenario-diff" id="sc-diff"></span>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-context" id="sc-context"></div>
+        <div class="scenario-text" id="sc-text"></div>
+        <div id="sc-mockup"></div>
+        <div class="choices-label">What type of attack is this?</div>
+        <div class="choices" id="choices"></div>
+        <div class="feedback-panel" id="feedback-panel">
+          <div class="fb-top">
+            <span class="fb-icon" id="fb-icon"></span>
+            <span class="fb-result" id="fb-result"></span>
+          </div>
+          <div class="fb-explain" id="fb-explain"></div>
+          <div class="fb-key" id="fb-key"></div>
+        </div>
+        <button class="next-btn" id="next-btn" onclick="nextQuestion()">Next Scenario →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ RESULTS SCREEN ════════ -->
+<div class="screen" id="screen-results">
+  <div class="results-title" id="results-title"></div>
+  <div class="results-subtitle" id="results-sub"></div>
+
+  <div class="score-ring-wrap">
+    <div class="score-ring">
+      <svg width="160" height="160" viewBox="0 0 160 160">
+        <circle cx="80" cy="80" r="68" fill="none" stroke="#1e2840" stroke-width="10"/>
+        <circle cx="80" cy="80" r="68" fill="none" stroke-width="10"
+          stroke-dasharray="427" stroke-dashoffset="427"
+          stroke-linecap="round" id="ring-circle"
+          style="transition: stroke-dashoffset 1.2s ease, stroke 0.5s ease"/>
+      </svg>
+      <div class="score-ring-num" id="ring-num">0/12</div>
+      <div class="score-ring-label">CORRECT</div>
+    </div>
+  </div>
+
+  <div class="results-grade" id="results-grade"></div>
+  <div class="results-msg" id="results-msg"></div>
+
+  <div class="breakdown" id="breakdown"></div>
+
+  <div class="missed-section" id="missed-section"></div>
+
+  <div class="result-actions">
+    <button class="retry-btn" onclick="retryQuiz()">↩ Try Again</button>
+    <button class="print-btn" onclick="window.print()">🖨 Print Results</button>
+  </div>
+
+  <div class="teacher-box">
+    <div class="tb-label">📝 Teacher Use Only</div>
+    <div class="tb-grid">
+      <div class="tb-box"><span class="tb-box-label">Score /12</span><input type="text" id="t-score" placeholder="—"></div>
+      <div class="tb-box"><span class="tb-box-label">% Grade</span><input type="text" id="t-grade" placeholder="—"></div>
+      <div class="tb-box"><span class="tb-box-label">Letter</span><input type="text" id="t-letter" placeholder="—"></div>
+    </div>
+    <div class="tb-comment">
+      <label>Comments</label>
+      <textarea placeholder="Feedback for the student..."></textarea>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Scenarios ──────────────────────────────────────────────────────────────
+const THREATS = {
+  phishing:  { key: 'phishing',  label: 'Phishing',           emoji: '🎣', color: 'var(--phishing)', cls: 'p' },
+  sideload:  { key: 'sideload',  label: 'Sideloading',        emoji: '📲', color: 'var(--sideload)', cls: 's' },
+  malware:   { key: 'malware',   label: 'Malware',            emoji: '🦠', color: 'var(--malware)',  cls: 'm' },
+  social:    { key: 'social',    label: 'Social Engineering', emoji: '🧠', color: 'var(--social)',   cls: 'e' },
+};
+
+const TAGLINES = {
+  phishing: 'Fake messages to steal info',
+  sideload: 'Unsafe app installs',
+  malware:  'Malicious software on your device',
+  social:   'Tricking people, not computers',
+};
+
+const scenarios = [
+  {
+    id: 1, diff: 'easy', threat: 'phishing',
+    context: '📧 Email Inbox',
+    text: 'You get an email from <span class="highlight">support@appl3-id.net</span> saying your iPhone storage is full and your iCloud account will be deleted unless you verify your Apple ID. There\'s a big red button that says "Verify Now."',
+    mockup: {
+      from: 'support@appl3-id.net',
+      subject: '⚠️ Action Required: Your iCloud is Full',
+      body: 'Dear Apple Customer,\n\nYour iCloud storage has reached its limit. Your account will be permanently deleted in 48 hours unless you verify your identity immediately.\n\nClick below to confirm your Apple ID and password:',
+      link: 'http://appl3-id-verify.ru/confirm'
+    },
+    explain: 'This is Phishing! The email address uses "appl3" (a 3 instead of an "e") to look like Apple — a classic fake domain. The urgency ("48 hours"), fear ("permanently deleted"), and link to a suspicious URL are all phishing red flags.',
+    keyClue: 'Key clue: fake domain "appl3-id.net" + urgency + suspicious link'
+  },
+  {
+    id: 2, diff: 'easy', threat: 'sideload',
+    context: '🎮 Gaming Website',
+    text: 'Your friend sends you a link to a website called "FreeSkins4U.io" that promises 1,000 free Robux if you download their special "Roblox Booster" app. The site says you have to download the .apk file directly since "the App Store version doesn\'t work."',
+    explain: 'This is Sideloading! Downloading an .apk file (Android app package) directly from a random website completely bypasses the official Google Play Store\'s safety checks. The "free Robux" promise is designed to trick you into installing an unsafe app that likely contains malware.',
+    keyClue: 'Key clue: downloading an .apk directly from a website instead of the official app store'
+  },
+  {
+    id: 3, diff: 'easy', threat: 'malware',
+    context: '💻 Computer Behavior',
+    text: 'After downloading a "free game mod" from a random Discord link, your computer starts acting weird. It\'s way slower than usual, there are new programs you didn\'t install, and sometimes your browser opens random websites by itself.',
+    explain: 'This is Malware! The "free game mod" was actually malicious software. Common signs of malware include: slow device performance, unknown programs appearing, browser hijacking, and unusual device behavior. The malware likely came bundled with the download.',
+    keyClue: 'Key clue: strange device behavior AFTER downloading something from an unknown source'
+  },
+  {
+    id: 4, diff: 'easy', threat: 'social',
+    context: '💬 Direct Message',
+    text: 'Someone messages you on Discord pretending to be a moderator from your favorite gaming server. They say your account is flagged for cheating and they need your login credentials to "clear your name" and restore your account.',
+    explain: 'This is Social Engineering! Nobody ever needs your password to fix your account — not mods, not admins, not tech support. This person is pretending to have authority (mod) and creating a scary scenario (cheating ban) to pressure you into handing over your credentials.',
+    keyClue: 'Key clue: someone claiming authority and asking for your password'
+  },
+  {
+    id: 5, diff: 'medium', threat: 'phishing',
+    context: '📱 Text Message',
+    text: 'You receive a text that reads: <span class="highlight">"USPS: Your package #8847 is held. Pay $3.00 redelivery fee at: usps-delivery-hold.com or it will be returned."</span> You weren\'t expecting a package, but the fee seems small enough to not be a scam.',
+    explain: 'This is Phishing (specifically "smishing" — SMS phishing)! The small dollar amount is a trick to seem harmless. The URL "usps-delivery-hold.com" is NOT the real USPS site (usps.com). Once you enter your payment info, they steal your card number. The fact that you weren\'t expecting a package is a big clue.',
+    keyClue: 'Key clue: fake URL + unexpected message + small fee designed to seem safe'
+  },
+  {
+    id: 6, diff: 'medium', threat: 'malware',
+    context: '💻 School Computer',
+    text: 'While using a school Chromebook, you notice a pop-up that says <span class="highlight">"🔒 YOUR FILES HAVE BEEN ENCRYPTED. Send $500 in Bitcoin to unlock them. You have 72 hours."</span> You can\'t open any of your documents.',
+    explain: 'This is Malware — specifically Ransomware! Ransomware locks or encrypts your files and demands payment to unlock them. This is one of the most damaging types of malware and has been used in real attacks on schools. You should immediately unplug the device and report it to a teacher or IT department — NEVER pay the ransom.',
+    keyClue: 'Key clue: files locked + demand for money = ransomware (a type of malware)'
+  },
+  {
+    id: 7, diff: 'medium', threat: 'social',
+    context: '📞 Phone Call',
+    text: 'You get a call from someone claiming to be from "Microsoft Support." They say they\'ve detected a virus on your computer and need you to download a program called "TeamViewer" so they can remotely access your PC and fix it for you.',
+    explain: 'This is Social Engineering — specifically a "tech support scam." Microsoft and Apple never call you out of the blue. The caller wants remote access to your computer so they can steal your files, install actual malware, or extort you for money. This scam happens to thousands of people each year.',
+    keyClue: 'Key clue: unsolicited call + asking for remote computer access = classic tech support scam'
+  },
+  {
+    id: 8, diff: 'medium', threat: 'sideload',
+    context: '📱 Smartphone',
+    text: 'You want to play a premium game that costs $4.99. You find a forum post that shares a "cracked" APK file of the full game for free. The post says to go into your phone settings and turn on "Allow installation from unknown sources" to install it.',
+    explain: 'This is Sideloading! Enabling "install from unknown sources" and manually installing an APK file bypasses all of Google\'s security checks. Cracked (pirated) apps are one of the most common ways malware gets onto Android phones — the "free" version often contains hidden malicious code alongside the real game.',
+    keyClue: 'Key clue: "Allow installation from unknown sources" + APK from non-official source = sideloading'
+  },
+  {
+    id: 9, diff: 'hard', threat: 'phishing',
+    context: '📧 School Email',
+    text: 'You receive an email that looks exactly like it\'s from your school — it has the right logo, colors, and even your principal\'s name. It says there\'s a new mandatory "digital consent form" to fill out before Friday, and provides a link to a Google Form asking for your name, address, and parent\'s SSN.',
+    explain: 'This is Phishing! Even when an email looks completely official — right logo, right name — you need to check the actual sender email address and the link destination. No legitimate school form would EVER ask for a Social Security Number. When in doubt, ask a teacher or parent directly rather than clicking the link.',
+    keyClue: 'Key clue: looks official but asks for sensitive info (SSN) that no real form would need'
+  },
+  {
+    id: 10, diff: 'hard', threat: 'social',
+    context: '🏫 In Person / Social Media',
+    text: 'A new kid at school seems really cool and quickly becomes friends with your group. After a few weeks, they casually ask everyone what their locker combination is, "just to be safe in case you lose your paper." Most people share it because they trust them now.',
+    explain: 'This is Social Engineering — specifically "pretexting" combined with trust-building. The person spent weeks earning your group\'s trust before making the request. This is called a "long con." The request seemed reasonable ("just in case"), but real friends don\'t need your combination. Social engineering happens in person, not just online.',
+    keyClue: 'Key clue: building trust over time then requesting sensitive info = long-con social engineering'
+  },
+  {
+    id: 11, diff: 'hard', threat: 'malware',
+    context: '🖥️ Browser',
+    text: 'You visit a popular fan wiki site you\'ve used before. Without clicking anything or downloading anything, your browser suddenly acts strange, ads start appearing everywhere, and your homepage changes to something you didn\'t set. You didn\'t install anything.',
+    explain: 'This is Malware — specifically a "drive-by download." Some malicious websites can exploit vulnerabilities in your browser to silently install malware just by visiting them — no download required. This is why keeping your browser and OS updated is critical, and why you should use reputable, trusted sites.',
+    keyClue: 'Key clue: malware installed without any action from you = drive-by download exploit'
+  },
+  {
+    id: 12, diff: 'hard', threat: 'sideload',
+    context: '📱 iOS / iPhone',
+    text: 'A classmate tells you about a cool app that lets you customize your iPhone icons in ways Apple doesn\'t allow. To install it, you have to follow a tutorial on YouTube that shows you how to use something called "AltStore" and "sideload" the IPA file directly onto your phone outside of the App Store.',
+    explain: 'This is Sideloading! Even on iPhone (which is more locked down than Android), sideloading using tools like AltStore or TestFlight bypasses Apple\'s App Store review process. While AltStore itself is legitimate, the general practice of installing apps outside official stores carries real risk — the app could access your camera, contacts, or messages without permission.',
+    keyClue: 'Key clue: installing an IPA file using a third-party tool to bypass the App Store = sideloading on iOS'
+  },
+];
+
+// ── State ──────────────────────────────────────────────────────────────────
+let currentQ = 0;
+let score = 0;
+let streak = 0;
+let maxStreak = 0;
+let answers = []; // { correct: bool, chosen: key, right: key }
+let threatStats = { phishing: {q:0,c:0}, sideload: {q:0,c:0}, malware: {q:0,c:0}, social: {q:0,c:0} };
+let shuffled = [];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ── Start ──────────────────────────────────────────────────────────────────
+function startQuiz() {
+  shuffled = shuffle(scenarios);
+  currentQ = 0; score = 0; streak = 0; maxStreak = 0; answers = [];
+  threatStats = { phishing: {q:0,c:0}, sideload: {q:0,c:0}, malware: {q:0,c:0}, social: {q:0,c:0} };
+
+  document.getElementById('screen-intro').classList.remove('active');
+  document.getElementById('screen-quiz').classList.add('active');
+  renderQuestion();
+}
+
+// ── Render Question ────────────────────────────────────────────────────────
+function renderQuestion() {
+  const q = shuffled[currentQ];
+  document.getElementById('screen-quiz').scrollTop = 0;
+  window.scrollTo(0, 0);
+
+  // HUD
+  document.getElementById('hud-q').textContent = currentQ + 1;
+  document.getElementById('hud-score').textContent = score;
+  document.getElementById('hud-streak').textContent = streak;
+  document.getElementById('progress-fill').style.width = ((currentQ) / 12 * 100) + '%';
+
+  // Card header
+  document.getElementById('sc-num').textContent = `SCENARIO ${String(currentQ+1).padStart(2,'0')} / 12`;
+  const diffEl = document.getElementById('sc-diff');
+  diffEl.textContent = q.diff.toUpperCase();
+  diffEl.className = 'scenario-diff diff-' + q.diff;
+
+  document.getElementById('sc-context').textContent = q.context;
+  document.getElementById('sc-text').innerHTML = q.text;
+
+  // Mockup
+  const mockupEl = document.getElementById('sc-mockup');
+  if (q.mockup) {
+    const m = q.mockup;
+    mockupEl.innerHTML = `
+      <div class="msg-mockup">
+        <div class="msg-header">
+          <div class="mh-field"><span class="mh-label">FROM:</span><span class="mh-val">${m.from}</span></div>
+          <div class="mh-field"><span class="mh-label">SUBJECT:</span><span class="mh-val">${m.subject}</span></div>
+        </div>
+        <div class="msg-body">${m.body.replace(/\n/g,'<br>')}${m.link ? `<br><a class="msg-link">${m.link}</a>` : ''}</div>
+      </div>
+    `;
+  } else {
+    mockupEl.innerHTML = '';
+  }
+
+  // Reset feedback
+  const fb = document.getElementById('feedback-panel');
+  fb.className = 'feedback-panel';
+  fb.style.display = 'none';
+  document.getElementById('next-btn').className = 'next-btn';
+
+  // Choices — shuffled
+  const choiceOrder = shuffle(Object.values(THREATS));
+  const choicesEl = document.getElementById('choices');
+  choicesEl.innerHTML = choiceOrder.map(t => `
+    <button class="choice-btn" onclick="answer('${t.key}')" id="choice-${t.key}">
+      <div class="choice-icon ${t.cls}">${t.emoji}</div>
+      <div class="choice-text">
+        <span class="choice-name" style="color:${t.color}">${t.label}</span>
+        <span class="choice-tagline">${TAGLINES[t.key]}</span>
+      </div>
+    </button>
+  `).join('');
+
+  // Animate card
+  const card = document.getElementById('scenario-card');
+  card.style.animation = 'none';
+  requestAnimationFrame(() => { card.style.animation = 'cardIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both'; });
+}
+
+// ── Answer ─────────────────────────────────────────────────────────────────
+function answer(chosen) {
+  const q = shuffled[currentQ];
+  const correct = chosen === q.threat;
+  answers.push({ correct, chosen, right: q.threat, scenario: q });
+
+  // Update stats
+  threatStats[q.threat].q++;
+  if (correct) { score++; streak++; threatStats[q.threat].c++; }
+  else { streak = 0; }
+  if (streak > maxStreak) maxStreak = streak;
+
+  document.getElementById('hud-score').textContent = score;
+  document.getElementById('hud-streak').textContent = streak;
+
+  // Streak badge
+  if (streak >= 3) {
+    const sb = document.getElementById('streak-badge');
+    sb.textContent = `🔥 ${streak} IN A ROW!`;
+    sb.style.display = 'block';
+    setTimeout(() => { sb.style.display = 'none'; }, 2000);
+  }
+
+  // Color choices
+  document.querySelectorAll('.choice-btn').forEach(btn => {
+    btn.disabled = true;
+    const k = btn.id.replace('choice-','');
+    if (k === q.threat) btn.classList.add('correct');
+    else if (k === chosen && !correct) btn.classList.add('wrong');
+    else btn.classList.add('dimmed');
+  });
+
+  // Feedback
+  const fb = document.getElementById('feedback-panel');
+  fb.className = 'feedback-panel ' + (correct ? 'correct-fb' : 'wrong-fb') + ' show';
+  fb.style.display = 'block';
+
+  document.getElementById('fb-icon').textContent = correct ? '✅' : '❌';
+  document.getElementById('fb-result').textContent = correct ? 'Correct! Nice work.' : `Not quite — this was ${THREATS[q.threat].label}`;
+  document.getElementById('fb-result').className = 'fb-result ' + (correct ? 'c' : 'w');
+  document.getElementById('fb-explain').textContent = q.explain;
+  document.getElementById('fb-key').innerHTML = `<strong>💡 ${q.keyClue}</strong>`;
+
+  document.getElementById('next-btn').className = 'next-btn show';
+  document.getElementById('next-btn').textContent = currentQ < 11 ? 'Next Scenario →' : 'See My Results →';
+}
+
+// ── Next ───────────────────────────────────────────────────────────────────
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= 12) { showResults(); return; }
+  renderQuestion();
+}
+
+// ── Results ────────────────────────────────────────────────────────────────
+function showResults() {
+  document.getElementById('screen-quiz').classList.remove('active');
+  document.getElementById('screen-results').classList.add('active');
+  window.scrollTo(0,0);
+
+  const pct = Math.round((score / 12) * 100);
+
+  // Title + message
+  let grade, msg, titleText;
+  if (score === 12)        { grade = 'A+'; titleText = 'PERFECT SCORE!'; msg = 'You identified every single threat correctly. You\'re ready to defend against real-world attacks!'; }
+  else if (score >= 10)    { grade = 'A';  titleText = 'EXCELLENT!'; msg = 'You have a strong understanding of cyber threats. Review the ones you missed and you\'ll be unstoppable.'; }
+  else if (score >= 9)     { grade = 'B+'; titleText = 'GREAT JOB!'; msg = 'You\'re getting the hang of spotting threats. A little more practice and you\'ll be an expert.'; }
+  else if (score >= 8)     { grade = 'B';  titleText = 'GOOD WORK!'; msg = 'Solid understanding — review the explanations for the ones you missed to sharpen your skills.'; }
+  else if (score >= 6)     { grade = 'C';  titleText = 'GETTING THERE'; msg = 'You know some threats but others are tricky. Review the slides and try again — you\'ve got this!'; }
+  else                     { grade = 'D';  titleText = 'KEEP PRACTICING'; msg = 'These concepts take time! Go back to the reference slides and try the activity again.'; }
+
+  document.getElementById('results-title').textContent = titleText;
+  document.getElementById('results-sub').textContent = `${document.getElementById('student-name').value || 'Student'} · ${score}/12 correct · ${pct}%`;
+  document.getElementById('results-grade').textContent = grade;
+  document.getElementById('results-grade').style.color = score >= 10 ? 'var(--correct)' : score >= 7 ? 'var(--warn)' : 'var(--wrong)';
+  document.getElementById('results-msg').textContent = msg;
+
+  // Ring
+  const ringColor = score >= 10 ? '#22c55e' : score >= 7 ? '#fbbf24' : '#ef4444';
+  const circumference = 427;
+  const offset = circumference - (score / 12) * circumference;
+  setTimeout(() => {
+    const rc = document.getElementById('ring-circle');
+    rc.style.strokeDashoffset = offset;
+    rc.style.stroke = ringColor;
+  }, 200);
+  document.getElementById('ring-num').textContent = score + '/12';
+  document.getElementById('ring-num').style.color = ringColor;
+
+  // Breakdown
+  const bItems = [
+    { key: 'phishing', label: 'Phishing',     emoji: '🎣', color: 'var(--phishing)' },
+    { key: 'sideload', label: 'Sideloading',  emoji: '📲', color: 'var(--sideload)' },
+    { key: 'malware',  label: 'Malware',      emoji: '🦠', color: 'var(--malware)'  },
+    { key: 'social',   label: 'Social Eng.',  emoji: '🧠', color: 'var(--social)'   },
+  ];
+  document.getElementById('breakdown').innerHTML = bItems.map(b => {
+    const s = threatStats[b.key];
+    const barPct = s.q > 0 ? Math.round((s.c / s.q) * 100) : 0;
+    return `
+      <div class="breakdown-item">
+        <div class="bi-icon">${b.emoji}</div>
+        <div style="flex:1">
+          <span class="bi-label">${b.label}</span>
+          <div class="bi-bar-wrap"><div class="bi-bar" style="width:0%;background:${b.color}" data-pct="${barPct}"></div></div>
+          <span class="bi-score">${s.c}/${s.q} correct</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+  setTimeout(() => {
+    document.querySelectorAll('.bi-bar').forEach(b => { b.style.width = b.dataset.pct + '%'; });
+  }, 300);
+
+  // Missed scenarios
+  const missed = answers.filter(a => !a.correct);
+  const missedEl = document.getElementById('missed-section');
+  if (missed.length > 0) {
+    missedEl.innerHTML = `
+      <div class="missed-title">📚 Review — Questions You Missed (${missed.length})</div>
+      ${missed.map(a => `
+        <div class="missed-item">
+          <div class="missed-scenario">${a.scenario.text.replace(/<[^>]+>/g, '')}</div>
+          <div class="missed-answer-row">
+            <span class="missed-your">✗ You chose: ${THREATS[a.chosen].label}</span>
+            <span class="missed-correct">✓ Correct: ${THREATS[a.right].label}</span>
+          </div>
+        </div>
+      `).join('')}
+    `;
+  } else {
+    missedEl.innerHTML = '<div class="missed-title" style="text-align:center;color:var(--correct)">🎉 No mistakes — perfect score!</div>';
+  }
+
+  // Pre-fill teacher score
+  document.getElementById('t-score').value = score + '/12';
+  document.getElementById('t-grade').value = pct + '%';
+  document.getElementById('t-letter').value = grade;
+}
+
+// ── Retry ──────────────────────────────────────────────────────────────────
+function retryQuiz() {
+  document.getElementById('screen-results').classList.remove('active');
+  document.getElementById('screen-intro').classList.add('active');
+  document.getElementById('ring-circle').style.strokeDashoffset = '427';
+}
+</script>
+</body>
+</html>
